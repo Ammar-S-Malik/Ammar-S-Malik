@@ -16,6 +16,18 @@
 
 ## Featured Projects
 
+### RaftKV · Distributed Key-Value Store
+
+A linearizable, fault-tolerant key-value store built from scratch on the Raft consensus algorithm, with no consensus library: leader election, log replication, snapshots, membership changes and durable storage.
+
+| | |
+|---|---|
+| **Stack** | Rust · Tokio · TCP · Docker |
+| **Consensus** | Pre-vote and check-quorum elections, ReadIndex reads, chunked snapshots, one-at-a-time membership changes |
+| **Correctness** | Deterministic simulator with message loss, partitions and crashes, plus a linearizability checker: **110,000** seeded runs and **12.3M** client operations checked with zero violations |
+| **Performance** | **~160K** linearizable reads/s; **43%** more write throughput than etcd at 64 clients; leader failover in **~430 ms** with no lost writes |
+| **Repository** | [Ammar-S-Malik/RaftKV](https://github.com/Ammar-S-Malik/RaftKV) |
+
 ### MiniInfer · GPT-2 Inference Engine
 
 GPT-2 rebuilt from scratch in PyTorch with KV-cached generation, CUDA-graph decoding and a continuous-batching scheduler that admits and retires requests mid-flight.
@@ -40,19 +52,6 @@ A UCI chess engine in Rust with no external crates: bitboard move generation, al
 | **Evaluation** | Quantized integer NNUE inference with incrementally updated accumulators |
 | **Correctness** | Perft-verified move generation |
 | **Repository** | [Ammar-S-Malik/endgame](https://github.com/Ammar-S-Malik/endgame) |
-
-### Hitscan · Multiplayer Browser FPS
-
-A real-time multiplayer 3D shooter with a server-authoritative 60 Hz simulation, lobbies, quick play and timed rounds.
-
-| | |
-|---|---|
-| **Stack** | TypeScript · Three.js · Node.js · WebSockets · Vite |
-| **Scale** | **64** concurrent players at a **1.5 ms** average server tick |
-| **Netcode** | Client-side prediction, server reconciliation, lag-compensated hit detection |
-| **Reliability** | Automated test suite, security controls, CI with GitHub Actions |
-| **Play it** | [hitscan.pages.dev](https://hitscan.pages.dev/) |
-| **Repository** | [Ammar-S-Malik/Hitscan](https://github.com/Ammar-S-Malik/Hitscan) |
 
 ---
 
