@@ -25,7 +25,7 @@ A linearizable, fault-tolerant key-value store built from scratch on the Raft co
 | **Stack** | Rust · Tokio · TCP · Docker |
 | **Consensus** | Pre-vote and check-quorum elections, ReadIndex reads, chunked snapshots, one-at-a-time membership changes |
 | **Correctness** | Deterministic simulator with message loss, partitions and crashes, plus a linearizability checker: **110,000** seeded runs and **12.3M** client operations checked with zero violations |
-| **Performance** | **~160K** linearizable reads/s; **43%** more write throughput than etcd at 64 clients; leader failover in **~430 ms** with no lost writes |
+| **Performance** | vs. etcd on the same Linux machine (64 clients, etcd over native gRPC): **3.4×** the write throughput at a third of the p99 latency, **4.2×** the read throughput; leader failover in **~430 ms** with no lost writes |
 | **Repository** | [Ammar-S-Malik/RaftKV](https://github.com/Ammar-S-Malik/RaftKV) |
 
 ### MiniInfer · GPT-2 Inference Engine
@@ -47,10 +47,10 @@ A UCI chess engine in Rust with no external crates: bitboard move generation, al
 | | |
 |---|---|
 | **Stack** | Rust · PyTorch · NNUE · UCI |
-| **Strength** | **+182 Elo** over baseline via automated SPRT testing; **53%** over 500 games vs Stockfish capped at 2700 Elo |
-| **Search** | Iterative-deepening alpha-beta, late move reductions, transposition table |
+| **Strength** | **+182 Elo** (+143 to +225) over the baseline engine, every change gated by automated SPRT testing; search constants tuned with SPSA |
+| **Search** | Iterative-deepening alpha-beta with aspiration windows, late move reductions, singular extensions, transposition table |
 | **Evaluation** | Quantized integer NNUE inference with incrementally updated accumulators |
-| **Correctness** | Perft-verified move generation |
+| **Correctness** | Perft-verified move generation; NNUE accumulators checked against full refreshes; tests run in CI with GitHub Actions |
 | **Repository** | [Ammar-S-Malik/endgame](https://github.com/Ammar-S-Malik/endgame) |
 
 ---
